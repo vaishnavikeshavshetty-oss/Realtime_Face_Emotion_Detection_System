@@ -8,4 +8,5 @@ tqdm
 opencv-contrib-python
 Flask
 scikit-learn
+gdown
 
