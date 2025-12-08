@@ -6,5 +6,6 @@ jupyter
 notebook
 tqdm
 opencv-contrib-python
-streamlit
+Flask
 scikit-learn
+
