@@ -1,16 +1,31 @@
 import cv2
 import numpy as np
+import os
+import gdown
 from tensorflow.keras.models import load_model
 
-# Load model
-model = load_model("emotiondetector.h5")
+# ---------------------- DOWNLOAD MODEL IF NOT EXISTS ---------------------- #
 
-# Correct label order (VERY IMPORTANT)
+FILE_ID = "1obQroyyR7TUZ3JLtB1vm9uFebUUfaIOP"  # your file ID
+URL = f"https://drive.google.com/uc?id={FILE_ID}"
+MODEL_PATH = "emotiondetector.h5"
+
+if not os.path.exists(MODEL_PATH):
+    print("Model not found. Downloading from Google Drive (this may take a while)...")
+    gdown.download(URL, MODEL_PATH, quiet=False)
+else:
+    print("Model already exists. Skipping download.")
+
+# ---------------------- LOAD MODEL ---------------------- #
+
+model = load_model(MODEL_PATH)
+
+# Correct label order
 emotion_labels = ['angry','disgust','fear','happy','neutral','sad','surprise']
 
-# Start webcam
-cap = cv2.VideoCapture(0)
+# ---------------------- START WEBCAM ---------------------- #
 
+cap = cv2.VideoCapture(0)
 face_classifier = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
 
 while True:
