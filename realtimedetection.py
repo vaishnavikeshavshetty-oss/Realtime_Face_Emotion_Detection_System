@@ -9,9 +9,9 @@ app = Flask(__name__)
 
 # ---------------------- DOWNLOAD MODEL IF NOT EXISTS ---------------------- #
 
-FILE_ID = "1obQroyyR7TUZ3JLtB1vm9uFebUUfaIOP"
+FILE_ID = "1obQroyyR7TUZ3JLtB1vm9uFebUUfaIOP"  # same file ID as before
 URL = f"https://drive.google.com/uc?id={FILE_ID}"
-MODEL_PATH = "emotiondetector.h5"
+MODEL_PATH = "facialemotionmodel.h5"  # changed here
 
 if not os.path.exists(MODEL_PATH):
     print("Downloading 5GB model from Google Drive...")
