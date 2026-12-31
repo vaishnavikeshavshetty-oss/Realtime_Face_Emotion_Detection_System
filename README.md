@@ -228,7 +228,7 @@ Through this project, the following concepts are explored:
 
 ## 👩‍💻 Author
 
-**Vaishnavi Keshav Shetty**
+**Vaishnavi Keshavshetty**
 
 GitHub: [vaishnavikeshavshetty-oss](https://github.com/vaishnavikeshavshetty-oss)
 
